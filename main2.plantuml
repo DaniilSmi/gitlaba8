@@ -1,0 +1,56 @@
+@startuml
+title Упрощенная диаграмма классов "Otel"
+
+class Employee {
+  - employeeId
+  --
+  + login()
+}
+Employee <|-- AdminOtel
+Employee <|-- Gornichnaya
+
+class Guest {
+  - guestId
+  - name
+  --
+  + makeBron()
+}
+
+class AdminOtel {
+  --
+  + zaselit()
+  + viselit()
+}
+
+class Gornichnaya {
+  --
+  + cleanNomer()
+}
+
+
+class OtelSystem {
+  --
+  + checkFreeNomer()
+  + createBron()
+}
+
+class Nomer {
+  - nomerId
+  - price
+  - isFree
+}
+
+class Bron {
+  - bronId
+  - dateStart
+  - dateEnd
+}
+
+
+Guest --> OtelSystem : использует
+AdminOtel --> OtelSystem : использует
+OtelSystem --> Gornichnaya : дает команду
+OtelSystem --> Bron : создает бронь
+Bron --> Nomer : на номер
+
+@enduml

@@ -1,0 +1,89 @@
+@startuml
+title Упрощенная диаграмма классов "Sklad"
+
+class Employee {
+  - employeeId
+  --
+  + login()
+}
+Employee <|-- Kladovshik
+Employee <|-- Driver
+Employee <|-- Gruzchik
+
+class Kladovshik {
+  - employeeId
+  - accessRights
+  --
+  + askShipment()
+  + enterProductNumber(id)
+}
+
+class Driver {
+  - driverId
+  - vehicleNumber
+  --
+  + getLoadMessage()
+  + goToProduct()
+}
+
+class Gruzchik {
+  - loaderId
+  --
+  + doLoad()
+}
+
+
+class SkladSystem {
+  - systemStatus
+  --
+  + checkUser(user)
+  + checkProductHere()
+  + getProductCell()
+}
+
+class TovarNaSklade {
+  - productId
+  - quantity
+  - cellLocation
+  --
+  + isHere()
+  + getCell()
+}
+
+class UchetSystem {
+  - accountId
+  - permissions
+  --
+  + checkRights()
+  + returnUserRights()
+}
+
+class LogistDatabase {
+  --
+  + getUserRights()
+  + checkProductHere()
+  + getProductCell()
+  + setAddress()
+  + makeRoute()
+}
+
+
+Kladovshik --> SkladSystem : использует
+SkladSystem --> Driver : уведомляет
+SkladSystem --> Gruzchik : дает команду
+
+SkladSystem --> UchetSystem : проверяет права
+SkladSystem --> TovarNaSklade : запрашивает данные
+UchetSystem --> LogistDatabase : читает данные
+SkladSystem --> LogistDatabase : запрашивает маршрут/адрес
+
+
+note right of LogistDatabase
+  **Бизнес-правила:**
+  - Проверка прав кладовщика
+  - Проверка наличия товара
+  - Поиск ячейки хранения
+  - Формирование маршрута доставки
+end note
+
+@enduml
